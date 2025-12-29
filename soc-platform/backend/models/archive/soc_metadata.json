@@ -1,0 +1,49 @@
+{
+    "project": "AI SOC Alert Triage Agent",
+    "version": "2.0.0",
+    "status": "PRODUCTION READY",
+    "phases": [
+        "Phase 1 \u2013 SOC alert understanding",
+        "Phase 2 \u2013 SOC automation & ML IDS",
+        "Phase 3 \u2013 Public datasets (NSL-KDD, CICIDS)",
+        "Phase 4 \u2013 Robust feature engineering",
+        "Phase 5 \u2013 Multi-class ML + CVSS"
+    ],
+    "model": {
+        "type": "RandomForestClassifier",
+        "params": {
+            "n_estimators": 300,
+            "max_depth": 25,
+            "min_samples_split": 5,
+            "min_samples_leaf": 2,
+            "class_weight": "balanced",
+            "n_jobs": -1,
+            "random_state": 42
+        },
+        "features": [
+            "hour",
+            "day_of_week",
+            "is_business_hours",
+            "is_ssh",
+            "is_http",
+            "is_https",
+            "packet_rate",
+            "byte_rate",
+            "avg_packet_size",
+            "scan_pattern"
+        ],
+        "labels": [
+            "CRITICAL",
+            "HIGH",
+            "MEDIUM",
+            "LOW"
+        ]
+    },
+    "performance": {
+        "accuracy": 0.7833409847354528,
+        "f1_macro": 0.7467156757378548,
+        "f1_weighted": 0.8023459081472449
+    },
+    "cvss_scoring": "Automatic scoring 0-10",
+    "timestamp": "2025-12-27T13:00:04.678422"
+}

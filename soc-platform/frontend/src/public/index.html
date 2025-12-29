@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SOC Alert Predictor</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; max-width: 600px; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #resultat { margin-top: 20px; padding: 15px; border: 1px solid #ddd; display: none; }
+        .high-risk { background-color: #ffebee; color: #c62828; border-color: #c62828; }
+        .low-risk { background-color: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+    <h2>🔍 Analyseur d'Alertes SOC</h2>
+    
+    <div class="form-group">
+        <label>Feature 1 (ex: Durée):</label>
+        <input type="number" id="feat1" value="0.5" step="0.1">
+    </div>
+    <div class="form-group">
+        <label>Feature 2 (ex: Nombre de paquets):</label>
+        <input type="number" id="feat2" value="12">
+    </div>
+    <div class="form-group">
+        <label>Feature 3 (ex: Port Destination):</label>
+        <input type="number" id="feat3" value="3306">
+    </div>
+    <div class="form-group">
+        <label>Feature 4 (ex: Protocole):</label>
+        <input type="number" id="feat4" value="1">
+    </div>
+
+    <button onclick="lancerPrediction()">Analyser la menace</button>
+
+    <div id="resultat"></div>
+
+    <script>
+        // Votre fonction de connexion (légèrement adaptée pour l'UI)
+        async function lancerPrediction() {
+            const btn = document.querySelector('button');
+            const resDiv = document.getElementById('resultat');
+            
+            // 1. Récupérer les valeurs du formulaire
+            const f1 = parseFloat(document.getElementById('feat1').value);
+            const f2 = parseFloat(document.getElementById('feat2').value);
+            const f3 = parseFloat(document.getElementById('feat3').value);
+            const f4 = parseFloat(document.getElementById('feat4').value);
+            
+            const featuresData = [f1, f2, f3, f4];
+            
+            btn.textContent = "Analyse en cours...";
+            
+            try {
+                const response = await fetch("http://127.0.0.1:5000/api/soc/predict", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ features: featuresData })
+                });
+
+                const data = await response.json();
+                
+                // 2. Afficher le résultat
+                resDiv.style.display = 'block';
+                // Adaptez 'data.prediction' selon la structure exacte renvoyée par votre Python
+                resDiv.innerHTML = `<strong>Résultat :</strong> ${JSON.stringify(data)}`;
+                
+                // Petit bonus visuel si le backend renvoie un niveau de risque
+                resDiv.className = JSON.stringify(data).includes('High') ? 'high-risk' : 'low-risk';
+
+            } catch (error) {
+                resDiv.style.display = 'block';
+                resDiv.innerHTML = "Erreur de connexion au serveur.";
+                console.error(error);
+            } finally {
+                btn.textContent = "Analyser la menace";
+            }
+        }
+    </script>
+</body>
+</html>

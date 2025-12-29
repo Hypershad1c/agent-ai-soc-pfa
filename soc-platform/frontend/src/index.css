@@ -1,0 +1,30 @@
+﻿/* stylelint-disable at-rule-no-unknown */
+/* Allow Tailwind directives; processed by PostCSS/Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Vos styles personnalisés --- */
+
+/* Note : Tailwind (via @import) applique déjà un "reset" (Preflight) qui gère le box-sizing.
+   Vous pouvez garder ce bloc si vous voulez forcer le margin/padding à 0 partout, 
+   sinon c'est souvent redondant avec Tailwind. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #111827; /* Correspond à bg-gray-900 de Tailwind */
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
